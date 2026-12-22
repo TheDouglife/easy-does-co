@@ -3,104 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Easy Does Co. | Local services in Central Florida</title>
-  <meta name="description" content="Easy Does Co. is a local company in Central Florida building a family of everyday services, starting with IT.">
-  <meta property="og:title" content="Easy Does Co. | Local services in Central Florida">
-  <meta property="og:description" content="Easy Does Co. is a local company in Central Florida building a family of everyday services, starting with IT.">
-  <meta property="og:type" content="website">
+  <title>Easy Does Co.</title>
+  <meta name="description" content="Easy Does Co. owns and operates service businesses in Central Florida.">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
-<body class="home">
+<body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap header-row">
-      <a class="wordmark" href="index.html" aria-label="Easy Does Co. home"><span>Easy</span> Does Co.</a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav id="site-nav" class="site-nav" aria-label="Main">
-        <ul>
-          <li><a href="index.html#services">Services</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
+    <a class="wordmark" href="index.html">Easy Does Co.</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="companies.html">Our companies</a>
+      <a href="index.html#company">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
   </header>
 
   <main id="main">
     <section class="hero">
-      <div class="wrap">
-        <h1><span class="stretch">Easy</span> <span class="does">does <span class="slot">IT</span></span></h1>
-        <div class="hero-foot">
-          <fieldset class="picker">
-            <legend>Pick a service</legend>
-            <label><input type="radio" name="service" value="it" checked><span>IT</span></label>
-            <label><input type="radio" name="service" value="lawns"><span>Lawns</span></label>
-            <label><input type="radio" name="service" value="washing"><span>Washing</span></label>
-            <label><input type="radio" name="service" value="marketing"><span>Marketing</span></label>
-          </fieldset>
-          <div>
-            <p class="lead">We're a local company in Central Florida, building a family of everyday services one at a time.</p>
-            <p class="status" aria-live="polite">Computer and home tech help. <span data-opens="2027-01-01" data-open-text="Open now.">Launching January 1, 2027.</span></p>
-          </div>
-        </div>
+      <h1><span>Built</span> <span>on</span> <span>trust</span></h1>
+      <div class="hero-image"><div class="image image-hero" aria-hidden="true"></div></div>
+    </section>
+
+    <section class="company" id="company">
+      <h2>The company</h2>
+      <div>
+        <p class="statement">Easy Does Co. owns and operates service businesses in Central Florida.</p>
+        <p>We focus on services that people in our community use and depend on. Each business is run to the same standard, with a long-term view.</p>
+        <a class="button" href="#contact">Contact us</a>
       </div>
     </section>
 
-    <section class="wrap section" id="services" aria-labelledby="services-title">
-      <h2 id="services-title">Starting with IT. Three more planned.</h2>
-      <ul class="services">
-        <li class="is-first">
-          <h3>IT</h3>
-          <p>Computer and home tech help from Easy Does IT, which runs its own website and bookings.</p>
-          <a class="button" href="https://easydoesitfast.com/">Visit Easy Does IT</a>
-        </li>
-        <li><h3>Lawns</h3><p>Lawn care.</p><p class="when">Planned, no date yet</p></li>
-        <li><h3>Washing</h3><p>Pressure washing.</p><p class="when">Planned, no date yet</p></li>
-        <li><h3>Marketing</h3><p>Marketing for local businesses.</p><p class="when">Planned, no date yet</p></li>
-      </ul>
-    </section>
-
-    <section class="how" aria-labelledby="how-title">
-      <div class="wrap section">
-        <h2 id="how-title">Every job goes the same way</h2>
-        <ol class="steps">
-          <li><h3>Tell us what you need</h3><p>One conversation, in your own words.</p></li>
-          <li><h3>Agree on the price</h3><p>You know what it costs before anyone starts.</p></li>
-          <li><h3>We get it done</h3><p>If something changes along the way, you hear about it first.</p></li>
-          <li><h3>You check it over</h3><p>We're finished when you've had a look.</p></li>
-        </ol>
+    <section class="companies" id="companies">
+      <h2>Our companies</h2>
+      <div class="company-list">
+      <a class="company-card" href="https://easydoesitfast.com/">
+        <span class="image image-company" aria-hidden="true"></span>
+        <span class="company-card-text">
+          <strong>Easy Does IT</strong>
+          <span>Computer and technology support</span>
+          <span class="visit">Visit website</span>
+        </span>
+      </a>
+        <a class="button" href="companies.html">View our companies</a>
       </div>
     </section>
 
-    <section class="wrap section promises" aria-labelledby="promise-title">
-      <h2 id="promise-title">What we promise</h2>
+    <section class="leadership" id="leadership">
+      <h2>Leadership</h2>
+      <!-- Placeholder text: replace with real biographies before launch -->
       <ul>
-        <li>We'll say so if you don't need us.</li>
-        <li>We'll talk like people, not like a manual.</li>
-        <li>We won't open a new service until we can do it well.</li>
+        <li><h3>Douglas Montgomery</h3><p class="role">Owner</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero, sed cursus ante dapibus diam. Sed nisi nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum, praesent mauris fusce nec tellus sed augue semper porta.</p></li>
+        <li><h3>Tiffany Jordan Montgomery</h3><p class="role">Owner</p><p>Sed nisi nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum, praesent mauris fusce nec tellus sed augue semper porta. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero, sed cursus ante dapibus diam.</p></li>
       </ul>
+    </section>
+
+    <section class="community">
+      <div class="image image-community" aria-hidden="true"></div>
+      <div class="community-text">
+        <h2>Community</h2>
+        <p class="statement">We live and work in the community we serve. Earning its confidence comes first.</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Contact</h2>
+      <!-- TODO before launch: replace with mailto: and tel: links -->
+      <p>[Business email]</p>
+      <p>[Business phone]</p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <a class="wordmark" href="index.html" aria-label="Easy Does Co. home"><span>Easy</span> Does Co.</a>
-      <ul>
-        <li><a href="index.html#services">Services</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-      <ul>
-        <li><a href="privacy.html">Privacy policy</a></li>
-        <li><a href="terms.html">Terms</a></li>
-      </ul>
-      <p>© 2026 Easy Does Co.</p>
-    </div>
+    <p>© 2026 Easy Does Co. All rights reserved.</p>
+    <nav aria-label="Legal">
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="accessibility.html">Accessibility</a>
+    </nav>
+    <p>Central Florida</p>
   </footer>
 </body>
 </html>
