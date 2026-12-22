@@ -1,0 +1,139 @@
+/* Easy Does Co. The idea: "Easy" is always set extra wide, like it's lying down. */
+
+@font-face {
+  font-family: "Anybody";
+  src: url("../fonts/anybody-latin-standard-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Tokens */
+:root {
+  --ink: #1d1550;
+  --periwinkle: #c3ccff;
+  --pale: #eef0ff;
+  --tomato: #f2502e;
+  --white: #fff;
+  --head: "Anybody", system-ui, sans-serif;
+  --body: "Instrument Sans", system-ui, sans-serif;
+  --gutter: clamp(20px, 4vw, 56px);
+  --space: clamp(72px, 10vw, 144px);
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--white); color: var(--ink); font: 400 1.1875rem/1.6 var(--body); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+h1, h2, h3 { font-family: var(--head); font-weight: 800; line-height: 1.05; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 1.4rem + 5vw, 6rem); font-stretch: 100%; letter-spacing: -0.02em; }
+h2 { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.75rem); font-stretch: 90%; letter-spacing: -0.015em; }
+h3 { font-size: 1.5rem; }
+:focus-visible { outline: 4px solid var(--tomato); outline-offset: 4px; }
+
+/* Shared pieces */
+.wrap { width: 100%; max-width: 1480px; margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--space); }
+.lead { font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem); line-height: 1.45; }
+.meta { font-size: 1.0625rem; }
+.button { display: inline-flex; align-items: center; min-height: 60px; padding: 12px 30px; border-radius: 30px; background: var(--ink); color: var(--white); font-weight: 700; text-decoration: none; }
+.button:hover { background: #3a2c94; }
+.skip { position: absolute; left: 16px; top: -100px; z-index: 10; padding: 12px 20px; background: var(--ink); color: var(--white); }
+.skip:focus { top: 16px; }
+
+/* Header */
+.home .site-header { background: var(--periwinkle); }
+.header-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-block: 24px; }
+.wordmark { font: 800 1.5rem/1.2 var(--head); font-stretch: 80%; text-decoration: none; }
+.wordmark span { font-stretch: 150%; }
+.site-nav ul { display: flex; gap: 36px; }
+.site-nav a { display: block; padding-block: 12px; font-weight: 600; text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.menu-button { display: none; min-height: 48px; padding: 8px 22px; border: 0; border-radius: 24px; background: var(--ink); color: var(--white); font: 700 1.0625rem/1 var(--body); cursor: pointer; }
+
+/* Home: hero. The h1 is sized so "Easy" fills the width. */
+.hero { background: var(--periwinkle); padding-block: clamp(16px, 2vw, 32px) clamp(48px, 6vw, 88px); }
+.hero h1 { font-size: min(17.2vw, 16rem); line-height: 0.92; letter-spacing: -0.03em; white-space: nowrap; }
+.stretch { display: block; font-size: 1.32em; font-weight: 900; font-stretch: 150%; animation: lie-down 1.1s cubic-bezier(0.3, 0, 0.1, 1) both; }
+.does { display: flex; align-items: baseline; gap: 0.2em; font-size: 0.66em; font-stretch: 75%; margin-top: 0.3em; }
+.slot { padding: 0.2em 0.22em 0.06em; border-radius: 0.16em; background: var(--ink); color: var(--white); }
+.slot.is-new { animation: settle 0.35s ease-out; }
+.hero-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 32px clamp(32px, 6vw, 96px); align-items: end; margin-top: clamp(36px, 5vw, 72px); }
+.picker { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; border: 0; }
+.picker legend { padding: 0; margin-bottom: 14px; font-weight: 700; }
+.picker label { position: relative; }
+.picker input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.picker span { display: grid; place-items: center; min-height: 56px; padding: 8px 24px; border: 3px solid var(--ink); border-radius: 28px; font-weight: 700; }
+.picker label:hover span { background: var(--pale); }
+.picker input:checked + span { background: var(--ink); color: var(--white); }
+.picker input:focus-visible + span { outline: 4px solid var(--white); outline-offset: 2px; }
+.status { margin-top: 14px; font-weight: 600; }
+
+@keyframes lie-down { from { font-stretch: 50%; } to { font-stretch: 150%; } }
+@keyframes settle { from { transform: translateY(0.18em); } }
+
+/* Home: services */
+.services { margin-top: clamp(40px, 5vw, 72px); }
+.services li { display: grid; grid-template-columns: 1.5fr 1.4fr auto; gap: 16px 48px; align-items: center; padding-block: 28px; border-bottom: 3px solid var(--periwinkle); }
+.services h3 { font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5.5rem); font-stretch: 70%; line-height: 1; }
+.services .is-first { margin-bottom: 20px; padding: clamp(28px, 4vw, 56px); border: 0; border-radius: 28px; background: var(--tomato); }
+.when { font-weight: 600; }
+
+/* Home: how a job goes, promises */
+.how { background: var(--ink); color: var(--periwinkle); }
+.how h2, .how h3 { color: var(--white); }
+.steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-top: clamp(40px, 5vw, 72px); }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step); font: 900 5rem/1 var(--head); font-stretch: 150%; }
+.steps h3 { margin-block: 16px 10px; }
+.promises { display: grid; grid-template-columns: 1fr 1.7fr; gap: clamp(32px, 6vw, 96px); }
+.promises ul { display: grid; gap: 32px; font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.375rem); font-weight: 500; line-height: 1.25; }
+
+/* Inner pages */
+.prose { max-width: 960px; margin-inline: auto; }
+.prose > * + * { margin-top: 24px; }
+.prose h2 { margin-top: 56px; font-size: clamp(1.625rem, 1.4rem + 1vw, 2.25rem); }
+.prose p:not(.lead) { max-width: 68ch; }
+.posts { margin-top: clamp(40px, 5vw, 72px); }
+.posts li { display: grid; gap: 14px; padding: clamp(28px, 4vw, 56px); border-radius: 28px; background: var(--periwinkle); }
+.contact { display: grid; gap: 28px; margin-block: 48px 88px; }
+.contact dt { font-weight: 600; }
+.contact dd { font: 800 clamp(1.5rem, 0.9rem + 3vw, 3.25rem)/1.2 var(--head); font-stretch: 80%; overflow-wrap: anywhere; }
+.placeholder { width: fit-content; background: #ffe680; }
+.after { margin-block: 16px 24px; }
+
+/* Footer */
+.site-footer { background: var(--periwinkle); }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; padding-block: 64px 40px; }
+.site-footer li { padding-block: 5px; }
+.site-footer .wordmark { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); }
+
+@media (max-width: 1000px) {
+  .hero-foot, .promises { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .services li { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+}
+
+@media (max-width: 700px) {
+  .js .menu-button { display: block; }
+  .js .site-nav { display: none; flex-basis: 100%; padding-top: 16px; }
+  .js .site-nav.is-open { display: block; }
+  .site-nav ul { display: grid; gap: 4px; }
+  .site-nav a { font-size: 1.375rem; }
+  .steps, .footer-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; }
+}
